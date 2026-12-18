@@ -250,10 +250,13 @@ public class GuiClickListener implements Listener {
                 try {
                     data.lastDailyReward = now;
 
-                    int xpPerLevel = plugin.getConfigManager().getXpPerLevel();
+                    var configManager = plugin.getConfigManager();
+                    int xpPerLevel = configManager.getXpPerLevel();
+                    double xpMultiplier = configManager.getXpMultiplier();
+                    int maxXpPerLevel = configManager.getMaxXpPerLevel();
                     int maxLevel = plugin.getRewardManager().getMaxLevel();
 
-                    ExperienceProgression.addWithLimitedFeedback(data, xpReward, xpPerLevel, maxLevel, () -> {
+                    ExperienceProgression.addWithLimitedFeedback(data, xpReward, xpPerLevel, xpMultiplier, maxXpPerLevel, maxLevel, () -> {
                         player.sendMessage(plugin.getMessageManager().getPrefix() +
                                 plugin.getMessageManager().getMessage("messages.level-up",
                                         "%level%", String.valueOf(data.level)));

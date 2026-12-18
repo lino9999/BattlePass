@@ -144,11 +144,9 @@ final class PlayerAdminCommands {
                         plugin.getMessageManager().getMessage("messages.data-loading"));
                 return true;
             }
-            int xpPerLevel = plugin.getConfigManager().getXpPerLevel();
-
             if (add) {
                 try {
-                    checkLevelUp(target, data, xpPerLevel, amount);
+                    checkLevelUp(target, data, amount);
                 } finally {
                     if (plugin.getPlayerDataManager().getPlayerData(target.getUniqueId()) == data) {
                         plugin.getPlayerDataManager().markForSave(target.getUniqueId());
@@ -161,11 +159,11 @@ final class PlayerAdminCommands {
                         plugin.getMessageManager().getMessage("messages.xp.added-target",
                                 "%amount%", String.valueOf(amount)));
             } else {
-                long totalXP = Math.max(0L, ((long) data.level - 1) * xpPerLevel + data.xp - amount);
-                int newLevel = (int) Math.min(plugin.getRewardManager().getMaxLevel(), 1 + totalXP / xpPerLevel);
-                totalXP -= (long) (newLevel - 1) * xpPerLevel;
-                data.level = newLevel;
-                data.xp = (int) Math.min(Integer.MAX_VALUE, totalXP);
+                var configManager = plugin.getConfigManager();
+                ExperienceProgression.remove(data, amount,
+                        configManager.getXpPerLevel(),
+                        configManager.getXpMultiplier(),
+                        configManager.getMaxXpPerLevel());
                 plugin.getPlayerDataManager().markForSave(target.getUniqueId());
 
                 sender.sendMessage(plugin.getMessageManager().getPrefix() +
@@ -301,8 +299,13 @@ final class PlayerAdminCommands {
         return true;
     }
 
-    private void checkLevelUp(Player player, PlayerData data, int xpPerLevel, int amount) {
-        ExperienceProgression.addWithLimitedFeedback(data, amount, xpPerLevel, plugin.getRewardManager().getMaxLevel(), () -> {
+    private void checkLevelUp(Player player, PlayerData data, int amount) {
+        var configManager = plugin.getConfigManager();
+        ExperienceProgression.addWithLimitedFeedback(data, amount,
+                configManager.getXpPerLevel(),
+                configManager.getXpMultiplier(),
+                configManager.getMaxXpPerLevel(),
+                plugin.getRewardManager().getMaxLevel(), () -> {
             player.sendMessage(plugin.getMessageManager().getPrefix() +
                     plugin.getMessageManager().getMessage("messages.level-up",
                             "%level%", String.valueOf(data.level)));

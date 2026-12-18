@@ -2,6 +2,7 @@ package com.Lino.battlePass.managers;
 
 import com.Lino.battlePass.BattlePass;
 import com.Lino.battlePass.utils.ConfigurationFiles;
+import com.Lino.battlePass.utils.ExperienceProgression;
 import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
 
@@ -18,7 +19,9 @@ public class ConfigManager {
     private FileConfiguration battlePassFreeConfig;
     private FileConfiguration battlePassPremiumConfig;
 
-    private int xpPerLevel = 200;
+    private record XpSettings(int baseXp, double multiplier, int maxXpPerLevel) {}
+
+    private volatile XpSettings xpSettings = new XpSettings(200, 1.0, 0);
     private int dailyMissionsCount = 7;
     private String seasonResetType = "DURATION";
     private int seasonDuration = 30;
@@ -61,7 +64,28 @@ public class ConfigManager {
         FileConfiguration nextPremium = ConfigurationFiles.read(premiumFile);
 
         config = plugin.getConfig();
-        xpPerLevel = Math.max(1, config.getInt("experience.xp-per-level", 200));
+        int nextXpPerLevel = Math.max(1, config.getInt("experience.xp-per-level", 200));
+        double nextXpMultiplier = config.getDouble("experience.xp-multiplier", 1.0);
+        if (!Double.isFinite(nextXpMultiplier) || nextXpMultiplier < 1.0) {
+            if (plugin.getLogger() != null) {
+                plugin.getLogger().warning("Invalid experience.xp-multiplier (" + nextXpMultiplier + "); using 1.0.");
+            }
+            nextXpMultiplier = 1.0;
+        }
+        int nextMaxXpPerLevel = config.getInt("experience.max-xp-per-level", 0);
+        if (nextMaxXpPerLevel < 0) {
+            if (plugin.getLogger() != null) {
+                plugin.getLogger().warning("Invalid experience.max-xp-per-level (" + nextMaxXpPerLevel + "); using 0 (no cap).");
+            }
+            nextMaxXpPerLevel = 0;
+        } else if (nextMaxXpPerLevel > 0 && nextMaxXpPerLevel < nextXpPerLevel) {
+            if (plugin.getLogger() != null) {
+                plugin.getLogger().warning("experience.max-xp-per-level (" + nextMaxXpPerLevel
+                        + ") is lower than experience.xp-per-level (" + nextXpPerLevel + "); using " + nextXpPerLevel + ".");
+            }
+            nextMaxXpPerLevel = nextXpPerLevel;
+        }
+        xpSettings = new XpSettings(nextXpPerLevel, nextXpMultiplier, nextMaxXpPerLevel);
         seasonResetType = config.getString("season.reset-type", "DURATION");
         seasonDuration = Math.max(1, config.getInt("season.duration", 30));
         dailyRewardXP = Math.max(0, config.getInt("daily-reward.xp", 200));
@@ -152,7 +176,20 @@ public class ConfigManager {
     }
 
     public int getXpPerLevel() {
-        return xpPerLevel;
+        return xpSettings.baseXp();
+    }
+
+    public double getXpMultiplier() {
+        return xpSettings.multiplier();
+    }
+
+    public int getMaxXpPerLevel() {
+        return xpSettings.maxXpPerLevel();
+    }
+
+    public int getXpForLevel(int level) {
+        XpSettings settings = xpSettings;
+        return ExperienceProgression.xpForLevel(level, settings.baseXp(), settings.multiplier(), settings.maxXpPerLevel());
     }
 
     public int getDailyMissionsCount() {

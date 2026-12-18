@@ -166,10 +166,13 @@ final class CustomItemRedemptions {
 
         consumeEntireHeldItem(event, player);
 
-        int xpPerLevel = plugin.getConfigManager().getXpPerLevel();
+        var configManager = plugin.getConfigManager();
+        int xpPerLevel = configManager.getXpPerLevel();
+        double xpMultiplier = configManager.getXpMultiplier();
+        int maxXpPerLevel = configManager.getMaxXpPerLevel();
         long levelsGained;
         try {
-            levelsGained = ExperienceProgression.addWithLimitedFeedback(data, totalXP, xpPerLevel, maxLevel, () -> {
+            levelsGained = ExperienceProgression.addWithLimitedFeedback(data, totalXP, xpPerLevel, xpMultiplier, maxXpPerLevel, maxLevel, () -> {
                 player.sendMessage(plugin.getMessageManager().getPrefix() +
                         plugin.getMessageManager().getMessage("messages.level-up",
                                 "%level%", String.valueOf(data.level)));

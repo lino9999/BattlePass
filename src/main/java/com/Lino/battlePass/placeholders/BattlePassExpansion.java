@@ -94,9 +94,9 @@ public class BattlePassExpansion extends PlaceholderExpansion {
         return switch (identifier) {
             case "level" -> String.valueOf(data.level);
             case "xp" -> String.valueOf(data.xp);
-            case "xp_needed" -> String.valueOf(plugin.getConfigManager().getXpPerLevel());
-            case "xp_progress" -> data.xp + "/" + plugin.getConfigManager().getXpPerLevel();
-            case "xp_percentage" -> String.valueOf((long) data.xp * 100 / Math.max(1, plugin.getConfigManager().getXpPerLevel()));
+            case "xp_needed" -> String.valueOf(plugin.getConfigManager().getXpForLevel(data.level));
+            case "xp_progress" -> data.xp + "/" + plugin.getConfigManager().getXpForLevel(data.level);
+            case "xp_percentage" -> String.valueOf((long) data.xp * 100 / Math.max(1, plugin.getConfigManager().getXpForLevel(data.level)));
             case "total_levels" -> String.valueOf(data.totalLevels);
             case "premium" -> data.hasPremium ? "Yes" : "No";
             case "premium_status" -> data.hasPremium ? "Active" : "Inactive";

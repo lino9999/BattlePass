@@ -127,10 +127,13 @@ public class MissionProgressTracker {
 
     private void checkLevelUp(Player player, PlayerData data, int amount) {
         MessageManager messageManager = plugin.getMessageManager();
-        int xpPerLevel = plugin.getConfigManager().getXpPerLevel();
+        ConfigManager configManager = plugin.getConfigManager();
+        int xpPerLevel = configManager.getXpPerLevel();
+        double xpMultiplier = configManager.getXpMultiplier();
+        int maxXpPerLevel = configManager.getMaxXpPerLevel();
         int maxLevel = plugin.getRewardManager().getMaxLevel();
 
-        ExperienceProgression.addWithLimitedFeedback(data, amount, xpPerLevel, maxLevel, () -> {
+        ExperienceProgression.addWithLimitedFeedback(data, amount, xpPerLevel, xpMultiplier, maxXpPerLevel, maxLevel, () -> {
             player.sendMessage(messageManager.getPrefix() + messageManager.getMessage("messages.level-up",
                     "%level%", String.valueOf(data.level)));
             player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.0f);

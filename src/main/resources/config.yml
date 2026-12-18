@@ -33,7 +33,14 @@ database:
 
 # Experience configuration
 experience:
+  # Base XP required to go from level 1 to level 2
   xp-per-level: 200
+  # Multiplier applied per level: cost = xp-per-level * (xp-multiplier ^ (level - 1))
+  # Set to 1.0 for a flat XP cost across all levels.
+  # Example: 1.1 = +10% more XP needed per level (L1: 200, L2: 220, L3: 242, L10: 472, ...)
+  xp-multiplier: 1.0
+  # Optional cap on XP required for a single level (0 = no cap)
+  max-xp-per-level: 0
 
 # Daily reward configuration
 daily-reward:

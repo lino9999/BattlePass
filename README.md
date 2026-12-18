@@ -2,7 +2,7 @@
 
 BattlePass adds daily quests, seasonal progression, Free and Premium reward tracks, and Battle Coins to your Minecraft Java server. Create missions and rewards through in-game editors, with optional PlaceholderAPI and MythicMobs support.
 
-**[Download the latest JAR](https://github.com/lino9999/BattlePass/releases/latest)** · [What's new](docs/RELEASE_NOTES.md) · [Report a bug](https://github.com/lino9999/BattlePass/issues)
+**[Download the latest JAR](https://github.com/lino9999/BattlePass/releases/latest)** · [Report a bug](https://github.com/lino9999/BattlePass/issues)
 
 ![Java](https://img.shields.io/badge/Java-21%20%2F%2025-orange) ![Spigot](https://img.shields.io/badge/Minecraft-1.21.11%E2%80%9326.3-yellow) ![License](https://img.shields.io/badge/License-MIT-blue)
 
@@ -28,7 +28,7 @@ Every donation keeps the updates coming and helps me invest even more time into 
 ### 🔥 Key Features
 
 * **🏆 Seasonal Progression System**
-    * Fully customizable tier system (default 54 levels).
+    * Fully customizable tier system (default 54 levels) with optional per-level XP multiplier (`experience.xp-multiplier`) and cap (`experience.max-xp-per-level`).
     * **Dual Reward Tracks**: Free Pass (for everyone) and Premium Pass (VIP/Paid).
     * Automatic season reset options (Monthly or Duration-based).
     * **Season Rotation**: automatically cycle through multiple reward sets stored in the `seasons/` folder, each season with its own Free and Premium rewards.
@@ -78,7 +78,7 @@ Every donation keeps the updates coming and helps me invest even more time into 
 
 ## 📥 Installation
 
-Supports Spigot and available Paper releases from Minecraft Java 1.21.11 through 26.3. Use Java 21 on 1.21.11 and Java 25 on 26.x. See the [compatibility matrix](docs/COMPATIBILITY.md) for exact builds and verification limits. Paper has no published 26.1 build; its 26.1.1 build is alpha.
+Supports Spigot and available Paper releases from Minecraft Java 1.21.11 through 26.3. Use Java 21 on 1.21.11 and Java 25 on 26.x. Paper has no published 26.1 build; its 26.1.1 build is alpha.
 
 1.  Download `BattlePass-8.6.1.jar` from the latest [GitHub release](https://github.com/lino9999/BattlePass/releases/latest). Choose the JAR under **Assets**, rather than the source-code ZIP.
 2.  Drop it into your server's `/plugins/` folder.
@@ -92,7 +92,7 @@ Supports Spigot and available Paper releases from Minecraft Java 1.21.11 through
 2. Replace the old BattlePass JAR in `plugins/` with the new one, keeping only one BattlePass JAR installed.
 3. Keep your existing configuration and data files, then start the server and check the startup log.
 
-This release includes the [latest and previous fixes](docs/RELEASE_NOTES.md). Golden apple and block missions accept names entered through the editor more reliably. Use `BREAK_BLOCK` for breaking blocks and `PLACE_BLOCK` for placement; `MINE_BLOCK` remains limited to ores. New blocks are available only on server versions that include them. Mission troubleshooting is in [the mission guide](docs/MISSIONS.md).
+Golden apple and block missions accept names entered through the editor more reliably. Use `BREAK_BLOCK` for breaking blocks and `PLACE_BLOCK` for placement; `MINE_BLOCK` remains limited to ores. New blocks are available only on server versions that include them.
 
 When reporting a problem, include the Minecraft version, Paper/Spigot build, BattlePass version, relevant mission settings and any error log. Remove passwords and other private information before sharing configuration.
 
@@ -100,9 +100,7 @@ When reporting a problem, include the Minecraft version, Paper/Spigot build, Bat
 
 Use Java 21 and Maven, then run `mvn clean package`. The build runs the regression tests and produces `target/BattlePass-8.6.1.jar`. The release version is defined in `pom.xml`; Maven also writes it into the packaged `plugin.yml`.
 
-See [the issue review](docs/ISSUE_REVIEW.md) for the fixes, configuration examples and validation details. Existing databases are migrated automatically at startup. If MySQL reports an `ALTER` permission error, grant the plugin's database account permission to update its tables before restarting.
-
-For contributors and AI agents, start with the [development quick reference](docs/README.md) for feature entry points, mission troubleshooting, tests and the commit/push workflow.
+Existing databases are migrated automatically at startup. If MySQL reports an `ALTER` permission error, grant the plugin's database account permission to update its tables before restarting.
 
 ---
 

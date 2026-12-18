@@ -53,7 +53,7 @@ final class BattlePassMenuControls {
             String processedLine = line
                     .replace("%level%", String.valueOf(playerData.level))
                     .replace("%xp%", String.valueOf(playerData.xp))
-                    .replace("%xp_needed%", String.valueOf(plugin.getConfigManager().getXpPerLevel()))
+                    .replace("%xp_needed%", String.valueOf(plugin.getConfigManager().getXpForLevel(playerData.level)))
                     .replace("%max_level%", String.valueOf(maxLevel))
                     .replace("%premium_status%", premiumStatus)
                     .replace("%season_time%", plugin.getMissionManager().getTimeUntilSeasonEnd())
