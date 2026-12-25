@@ -42,11 +42,14 @@ Every number in the diagram is a default you can change. A season lasts 30 days 
 
 | Part | Details |
 |---|---|
-| Missions | 18 types such as mining, crafting, fishing, trading, breeding, walking and playtime. One mission can accept several targets, so "mine iron" also counts deepslate iron ore |
-| Rewards | Drag items from your inventory into the free or premium track of any level, for any season |
-| Battle Coins and shop | Daily payouts for the top 10, spent on items, XP boosts or commands |
-| Special items | Premium voucher, coin token, experience elixir and XP event beacon |
+| Missions | New random missions every day, how many is up to you. 18 types such as mining, crafting, fishing, farming, killing mobs, trading, enchanting, breeding, dealing or taking damage, walking and playtime. One mission can accept several targets, so "mine iron" also counts deepslate iron ore |
+| Levels | How many there are, a multiplier per level (`experience.xp-multiplier`) and a cap (`experience.max-xp-per-level`) |
+| Seasons | Reset every month or after a set number of days. With the rotation, each reward set has its own file in `seasons/` |
+| Rewards | Drag items from your inventory into the free or premium track of any level, for any season, even while another one is running |
+| Battle Coins and shop | Payouts for the top 10, with your own amounts and interval, spent on items, XP boosts or commands |
+| Special items | Premium voucher, coin token, experience elixir and XP event beacon, from `/bp giveitem` or as rewards |
 | XP events | A server-wide multiplier with a boss bar countdown |
+| Worlds and messages | Turn missions off in some worlds (`missions.disabled-worlds`), and set how long progress stays in the action bar |
 | Texts and menus | Every message in `messages.yml`, every menu item in `config.yml`, with custom model data for resource packs |
 | Storage | SQLite by default, MySQL if you want it |
 
@@ -77,7 +80,7 @@ Works with [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.62
 
 1. Download the BattlePass jar from [SpigotMC](https://www.spigotmc.org/resources/battlepass.125992/) or [Modrinth](https://modrinth.com/plugin/battlepass-lino9999).
 2. Put it in `plugins/` and restart the server.
-3. Open the menu with `/bp`. The config files are created on the first start.
+3. Open the menu with `/bp`. `config.yml`, `messages.yml`, `missions.yml` and `shop.yml` are created on the first start.
 
 | Server | Java |
 |---|---|
@@ -95,14 +98,14 @@ Paper has no published 26.1 build, and its 26.1.1 build is alpha.
 
 Databases are migrated at startup. If MySQL reports an `ALTER` permission error, allow the plugin's database account to change its tables and restart.
 
-Use `BREAK_BLOCK` for breaking blocks and `PLACE_BLOCK` for placing them, `MINE_BLOCK` only counts ores. New blocks exist only on server versions that include them.
+Golden apple and block missions accept names entered in the editor more reliably. Use `BREAK_BLOCK` for breaking blocks and `PLACE_BLOCK` for placing them, `MINE_BLOCK` only counts ores. New blocks exist only on server versions that include them.
 
 </details>
 
 <details>
 <summary>Building from source</summary>
 
-With Java 21 and Maven, run `mvn clean package`. It runs the regression tests and puts the jar in `target/`. The version comes from `pom.xml`.
+With Java 21 and Maven, run `mvn clean package`. It runs the regression tests and puts the jar in `target/`. The version comes from `pom.xml`, Maven also writes it into `plugin.yml`.
 
 </details>
 
@@ -119,8 +122,8 @@ With Java 21 and Maven, run `mvn clean package`. It runs the regression tests an
 | `/bp event <multiplier> <duration>` | Start an XP event, for example `/bp event 2x 1h` |
 | `/bp stopevent` | Stop it |
 | `/bp addpremium <player>`, `/bp removepremium <player>` | Give or take the premium pass |
-| `/bp addxp <player> <amount>`, `/bp removexp ...` | Give or take XP |
-| `/bp addcoins <player> <amount>`, `/bp removecoins ...` | Give or take Battle Coins |
+| `/bp addxp <player> <amount>`, `/bp removexp <player> <amount>` | Give or take XP |
+| `/bp addcoins <player> <amount>`, `/bp removecoins <player> <amount>` | Give or take Battle Coins |
 | `/bp excludefromtop <player>`, `/bp includetop <player>` | Hide or show someone in the leaderboard |
 | `/bp resetplayer <name>` | Reset one player |
 | `/bp reset missions` | Roll new daily missions |
@@ -150,10 +153,10 @@ The rest are in [Placeholders.md](Placeholders.md).
 
 ## Support
 
-BattlePass is free and developed in my spare time. If it helps your server, you can [buy me a coffee](https://buymeacoffee.com/lino9999).
+BattlePass is free and open source, and it is developed and maintained in my spare time. If this plugin saves you time or helps your server grow, consider [buying me a coffee](https://buymeacoffee.com/lino9999). Every donation keeps the updates coming and helps me invest even more time into new features.
 
 For a [bug report](https://github.com/lino9999/BattlePass/issues), include the Minecraft version, the Paper or Spigot build, the BattlePass version, the mission settings and the error log. Remove passwords and private data first.
 
 <div align="center">
-<sub>MIT | Made by Lino</sub>
+<sub><a href="LICENSE">MIT</a> | Made with ❤️ by Lino</sub>
 </div>
